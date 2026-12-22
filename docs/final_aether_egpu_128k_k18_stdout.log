@@ -1,0 +1,34 @@
+[Aether] Loading GGUF shards directly (zero extra disk copy)...
+[Aether] GGUF parsed: 912 tensors, vocab=248320, trunk=40, split_k=18 (GPU0: 0..17, GPU1: 18..39+head+MTP)
+[Aether] Built bilingual Q4_0 draft head (75060 tok, 82.5 MiB) + exact Q5_K GPU-1 embd (145060 tok, 194.8 MiB)
+[Aether] GPU 0 VRAM: used 10.89 GiB / 99.74 GiB (free 88.84 GiB)
+[Aether] GPU 1 VRAM: used 14.98 GiB / 15.98 GiB (free 1.00 GiB)
+[Aether] Ready in 11.02 s (100% of all 10,240 experts resident in VRAM!)
+
+================================================================
+  Aether-Hetero OpenAI API Server READY!
+  Endpoint : http://127.0.0.1:8091/v1/chat/completions
+  Model ID : Qwen4-35B-A3B-Aether
+  Context  : 131072 tokens | Split K=18 | ZPO-1 Active
+================================================================
+[HTTP] POST /v1/chat/completions (stream) pt=16(cached=0) pf=70.1ms(228 t/s) gen=2 dec=17.3ms(57.9 t/s) zpo=0%
+[HTTP] POST /v1/chat/completions (stream) pt=24(cached=0) pf=79.1ms(303 t/s) gen=3 dec=33.5ms(59.7 t/s) zpo=0%
+[HTTP] POST /v1/chat/completions (stream) pt=26(cached=0) pf=80.3ms(324 t/s) gen=4 dec=34.3ms(87.5 t/s) zpo=100%
+[HTTP] POST /v1/chat/completions (stream) pt=24(cached=0) pf=82.4ms(291 t/s) gen=2 dec=17.0ms(58.9 t/s) zpo=0%
+[HTTP] POST /v1/chat/completions (stream) pt=25(cached=0) pf=80.5ms(310 t/s) gen=4 dec=33.9ms(88.4 t/s) zpo=100%
+[HTTP] POST /v1/chat/completions (stream) pt=26(cached=0) pf=82.8ms(314 t/s) gen=3 dec=26.3ms(76.1 t/s) zpo=50%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=164.7ms(370 t/s) gen=256 dec=2626.4ms(97.1 t/s) zpo=77%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=158.3ms(385 t/s) gen=256 dec=2621.6ms(97.3 t/s) zpo=77%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=162.3ms(376 t/s) gen=256 dec=2319.2ms(110.0 t/s) zpo=91%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=160.6ms(380 t/s) gen=384 dec=3726.7ms(102.8 t/s) zpo=84%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=160.1ms(381 t/s) gen=384 dec=3694.2ms(103.7 t/s) zpo=84%
+[HTTP] POST /v1/chat/completions (stream) pt=61(cached=0) pf=160.4ms(380 t/s) gen=384 dec=3663.5ms(104.5 t/s) zpo=85%
+[HTTP] POST /v1/chat/completions (stream) pt=52(cached=0) pf=141.5ms(367 t/s) gen=512 dec=4758.7ms(107.4 t/s) zpo=89%
+[HTTP] POST /v1/chat/completions (stream) pt=52(cached=0) pf=138.2ms(376 t/s) gen=512 dec=4758.0ms(107.4 t/s) zpo=88%
+[HTTP] POST /v1/chat/completions (stream) pt=2905(cached=0) pf=1309.5ms(2218 t/s) gen=13 dec=139.0ms(86.4 t/s) zpo=82%
+[HTTP] POST /v1/chat/completions (stream) pt=5715(cached=0) pf=2073.7ms(2756 t/s) gen=13 dec=122.5ms(97.9 t/s) zpo=91%
+[HTTP] POST /v1/chat/completions (stream) pt=11382(cached=0) pf=3850.0ms(2956 t/s) gen=13 dec=131.3ms(91.4 t/s) zpo=82%
+[HTTP] POST /v1/chat/completions (stream) pt=23066(cached=0) pf=7558.1ms(3052 t/s) gen=14 dec=142.4ms(91.3 t/s) zpo=83%
+[HTTP] POST /v1/chat/completions pt=19(cached=0) pf=68.6ms(277 t/s) gen=64 dec=775.8ms(81.2 t/s) zpo=60%
+[HTTP] POST /v1/chat/completions (stream) pt=25(cached=0) pf=80.0ms(313 t/s) gen=3 dec=34.5ms(58.0 t/s) zpo=0%
+[HTTP] POST /v1/chat/completions (stream) pt=48(cached=0) pf=137.0ms(350 t/s) gen=6 dec=75.4ms(66.3 t/s) zpo=33%

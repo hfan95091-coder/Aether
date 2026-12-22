@@ -1,0 +1,11 @@
+{
+  "model_dir": "D:/AI/Models/Qwen4-35B-A3B-GGUF/UD-Q4_K_M",
+  "shard1": "D:/AI/Models/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+  "shard2": "D:/AI/Models/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+  "mmproj": "D:/AI/Models/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf",
+  "rocm_home": "E:/rocm-merged",
+  "strata_home": "",
+  "python_exe": "",
+  "aether_exe": "",
+  "port": 8080
+}

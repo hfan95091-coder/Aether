@@ -1,0 +1,439 @@
+{
+  "name": "egpu_batch4_groups2_64k",
+  "cfg": "E:\\03egpu\\configs\\egpu_batch4_groups2_64k.json",
+  "startup_s": 31.47,
+  "vram_loaded": [
+    {
+      "dev": 0,
+      "total_gib": 107.65,
+      "used_gib": 0.15,
+      "free_gib": 107.5
+    },
+    {
+      "dev": 1,
+      "total_gib": 15.98,
+      "used_gib": 0.14,
+      "free_gib": 15.84
+    }
+  ],
+  "max_tokens": 256,
+  "waves": [
+    {
+      "concurrency": 1,
+      "shared_prefix": false,
+      "ok": 1,
+      "total": 1,
+      "wall_s": 2.785,
+      "total_prompt_tokens": 68,
+      "total_completion_tokens": 256,
+      "agg_e2e_tps": 91.91,
+      "agg_gen_tps": 101.93,
+      "per_req_dec_med_tps": 101.53,
+      "per_req_dec_min_tps": 101.53,
+      "srv_dec_med_tps": 101.3,
+      "ttft_med_s": 0.274,
+      "ttft_max_s": 0.274,
+      "e2e_med_s": 2.785,
+      "e2e_max_s": 2.785,
+      "vram_after": [
+        {
+          "dev": 0,
+          "total_gib": 107.65,
+          "used_gib": 0.15,
+          "free_gib": 107.5
+        },
+        {
+          "dev": 1,
+          "total_gib": 15.98,
+          "used_gib": 0.14,
+          "free_gib": 15.84
+        }
+      ],
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 68,
+          "completion_tokens": 256,
+          "ttft_s": 0.274,
+          "gen_s": 2.511,
+          "e2e_s": 2.785,
+          "req_dec_tps": 101.53,
+          "srv_dec_tps": 101.3,
+          "srv_pf_tps": 287.3,
+          "preview": "# 大语言模型推理中 KV Cache 量化（INT8/FP8）详解  ---  ## 一、背景：为什么需要 KV Ca"
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "shared_prefix": false,
+      "ok": 2,
+      "total": 2,
+      "wall_s": 5.657,
+      "total_prompt_tokens": 126,
+      "total_completion_tokens": 512,
+      "agg_e2e_tps": 90.5,
+      "agg_gen_tps": 94.29,
+      "per_req_dec_med_tps": 48.56,
+      "per_req_dec_min_tps": 47.2,
+      "srv_dec_med_tps": 48.65,
+      "ttft_med_s": 0.389,
+      "ttft_max_s": 0.549,
+      "e2e_med_s": 5.644,
+      "e2e_max_s": 5.657,
+      "vram_after": [
+        {
+          "dev": 0,
+          "total_gib": 107.65,
+          "used_gib": 0.15,
+          "free_gib": 107.5
+        },
+        {
+          "dev": 1,
+          "total_gib": 15.98,
+          "used_gib": 0.14,
+          "free_gib": 15.84
+        }
+      ],
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 68,
+          "completion_tokens": 256,
+          "ttft_s": 0.549,
+          "gen_s": 5.108,
+          "e2e_s": 5.657,
+          "req_dec_tps": 49.92,
+          "srv_dec_tps": 50.0,
+          "srv_pf_tps": 289.4,
+          "preview": "# 大语言模型推理中 KV Cache 量化（INT8/FP8）详解  ---  ## 一、背景：为什么需要 KV Ca"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 58,
+          "completion_tokens": 256,
+          "ttft_s": 0.228,
+          "gen_s": 5.403,
+          "e2e_s": 5.631,
+          "req_dec_tps": 47.2,
+          "srv_dec_tps": 47.3,
+          "srv_pf_tps": 278.7,
+          "preview": "# Thread-Safe Token Bucket Rate Limiter with Async Support  "
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "shared_prefix": false,
+      "ok": 4,
+      "total": 4,
+      "wall_s": 7.687,
+      "total_prompt_tokens": 253,
+      "total_completion_tokens": 1024,
+      "agg_e2e_tps": 133.2,
+      "agg_gen_tps": 137.82,
+      "per_req_dec_med_tps": 36.59,
+      "per_req_dec_min_tps": 34.62,
+      "srv_dec_med_tps": 36.65,
+      "ttft_med_s": 0.698,
+      "ttft_max_s": 1.082,
+      "e2e_med_s": 7.668,
+      "e2e_max_s": 7.687,
+      "vram_after": [
+        {
+          "dev": 0,
+          "total_gib": 107.65,
+          "used_gib": 0.15,
+          "free_gib": 107.5
+        },
+        {
+          "dev": 1,
+          "total_gib": 15.98,
+          "used_gib": 0.14,
+          "free_gib": 15.84
+        }
+      ],
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 67,
+          "completion_tokens": 256,
+          "ttft_s": 0.257,
+          "gen_s": 7.365,
+          "e2e_s": 7.622,
+          "req_dec_tps": 34.62,
+          "srv_dec_tps": 34.7,
+          "srv_pf_tps": 283.7,
+          "preview": "# 大语言模型推理中 KV Cache 量化（INT8/FP8）详解  ---  ## 一、背景：为什么需要 KV Ca"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 57,
+          "completion_tokens": 256,
+          "ttft_s": 1.082,
+          "gen_s": 6.606,
+          "e2e_s": 7.687,
+          "req_dec_tps": 38.6,
+          "srv_dec_tps": 38.7,
+          "srv_pf_tps": 273.0,
+          "preview": "# Thread-Safe Token Bucket Rate Limiter with Async Support  "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 67,
+          "completion_tokens": 256,
+          "ttft_s": 0.569,
+          "gen_s": 7.093,
+          "e2e_s": 7.661,
+          "req_dec_tps": 35.95,
+          "srv_dec_tps": 36.0,
+          "srv_pf_tps": 293.3,
+          "preview": "# PostgreSQL MVCC 与 VACUUM 机制深度解析  ## 一、MVCC 核心原理  PostgreSQ"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 62,
+          "completion_tokens": 256,
+          "ttft_s": 0.827,
+          "gen_s": 6.847,
+          "e2e_s": 7.675,
+          "req_dec_tps": 37.24,
+          "srv_dec_tps": 37.3,
+          "srv_pf_tps": 279.0,
+          "preview": "# Pipeline Parallelism Overlap on Heterogeneous GPUs via Hig"
+        }
+      ]
+    },
+    {
+      "concurrency": 8,
+      "shared_prefix": false,
+      "ok": 8,
+      "total": 8,
+      "wall_s": 15.407,
+      "total_prompt_tokens": 517,
+      "total_completion_tokens": 2048,
+      "agg_e2e_tps": 132.92,
+      "agg_gen_tps": 135.44,
+      "per_req_dec_med_tps": 35.66,
+      "per_req_dec_min_tps": 34.44,
+      "srv_dec_med_tps": 35.7,
+      "ttft_med_s": 4.524,
+      "ttft_max_s": 8.77,
+      "e2e_med_s": 11.802,
+      "e2e_max_s": 15.407,
+      "vram_after": [
+        {
+          "dev": 0,
+          "total_gib": 107.65,
+          "used_gib": 0.15,
+          "free_gib": 107.5
+        },
+        {
+          "dev": 1,
+          "total_gib": 15.98,
+          "used_gib": 0.14,
+          "free_gib": 15.84
+        }
+      ],
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 68,
+          "completion_tokens": 256,
+          "ttft_s": 8.238,
+          "gen_s": 7.142,
+          "e2e_s": 15.38,
+          "req_dec_tps": 35.7,
+          "srv_dec_tps": 35.8,
+          "srv_pf_tps": 289.1,
+          "preview": "# 大语言模型推理中 KV Cache 量化（INT8/FP8）详解  ---  ## 一、背景：为什么需要 KV Ca"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 58,
+          "completion_tokens": 256,
+          "ttft_s": 0.837,
+          "gen_s": 7.149,
+          "e2e_s": 7.986,
+          "req_dec_tps": 35.67,
+          "srv_dec_tps": 35.7,
+          "srv_pf_tps": 285.6,
+          "preview": "```python \"\"\" Token Bucket Rate Limiter ===================="
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 68,
+          "completion_tokens": 256,
+          "ttft_s": 7.936,
+          "gen_s": 7.405,
+          "e2e_s": 15.341,
+          "req_dec_tps": 34.44,
+          "srv_dec_tps": 34.5,
+          "srv_pf_tps": 289.5,
+          "preview": "# PostgreSQL MVCC 与 VACUUM 机制深度解析  ## 一、MVCC 核心原理  PostgreSQ"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 63,
+          "completion_tokens": 256,
+          "ttft_s": 0.285,
+          "gen_s": 7.386,
+          "e2e_s": 7.672,
+          "req_dec_tps": 34.52,
+          "srv_dec_tps": 34.6,
+          "srv_pf_tps": 238.1,
+          "preview": "# Pipeline Parallelism Overlap Across Heterogeneous GPUs on "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 65,
+          "completion_tokens": 256,
+          "ttft_s": 8.77,
+          "gen_s": 6.637,
+          "e2e_s": 15.407,
+          "req_dec_tps": 38.42,
+          "srv_dec_tps": 38.5,
+          "srv_pf_tps": 288.2,
+          "preview": "# Lock-Free SPSC Ring Buffer (C++20)  ```cpp #include <atomi"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 68,
+          "completion_tokens": 256,
+          "ttft_s": 0.598,
+          "gen_s": 7.375,
+          "e2e_s": 7.973,
+          "req_dec_tps": 34.58,
+          "srv_dec_tps": 34.6,
+          "srv_pf_tps": 293.7,
+          "preview": "# 分布式微服务架构中防止雪崩效应的三重防线  ## 一、先理解雪崩效应：问题全景  ``` 用户请求 → API网关 "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 64,
+          "completion_tokens": 256,
+          "ttft_s": 1.111,
+          "gen_s": 7.15,
+          "e2e_s": 8.262,
+          "req_dec_tps": 35.66,
+          "srv_dec_tps": 35.7,
+          "srv_pf_tps": 274.1,
+          "preview": "# Continuous Batching vs. Static Batching in LLM Serving  ##"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 63,
+          "completion_tokens": 256,
+          "ttft_s": 8.504,
+          "gen_s": 6.89,
+          "e2e_s": 15.395,
+          "req_dec_tps": 37.01,
+          "srv_dec_tps": 37.1,
+          "srv_pf_tps": 280.2,
+          "preview": "# Linux epoll：边缘触发（ET）vs 水平触发（LT）深度解析  ## 一、核心概念对比  ``` ┌───"
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "shared_prefix": true,
+      "ok": 4,
+      "total": 4,
+      "wall_s": 11.902,
+      "total_prompt_tokens": 7085,
+      "total_completion_tokens": 1024,
+      "agg_e2e_tps": 86.03,
+      "agg_gen_tps": 97.84,
+      "per_req_dec_med_tps": 28.93,
+      "per_req_dec_min_tps": 24.53,
+      "srv_dec_med_tps": 28.95,
+      "ttft_med_s": 3.037,
+      "ttft_max_s": 4.581,
+      "e2e_med_s": 11.881,
+      "e2e_max_s": 11.902,
+      "vram_after": [
+        {
+          "dev": 0,
+          "total_gib": 107.65,
+          "used_gib": 0.15,
+          "free_gib": 107.5
+        },
+        {
+          "dev": 1,
+          "total_gib": 15.98,
+          "used_gib": 0.14,
+          "free_gib": 15.84
+        }
+      ],
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 1775,
+          "completion_tokens": 256,
+          "ttft_s": 1.436,
+          "gen_s": 10.397,
+          "e2e_s": 11.833,
+          "req_dec_tps": 24.53,
+          "srv_dec_tps": 24.6,
+          "srv_pf_tps": 1266.0,
+          "preview": "# 大语言模型推理中 KV Cache 量化（INT8/FP8）详解  ---  ## 一、背景：为什么需要 KV Ca"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 1765,
+          "completion_tokens": 256,
+          "ttft_s": 4.581,
+          "gen_s": 7.321,
+          "e2e_s": 11.902,
+          "req_dec_tps": 34.83,
+          "srv_dec_tps": 34.9,
+          "srv_pf_tps": 1792.1,
+          "preview": "# Thread-Safe Token Bucket Rate Limiter  ## Implementation  "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 1775,
+          "completion_tokens": 256,
+          "ttft_s": 3.551,
+          "gen_s": 8.337,
+          "e2e_s": 11.888,
+          "req_dec_tps": 30.59,
+          "srv_dec_tps": 30.6,
+          "srv_pf_tps": 1794.2,
+          "preview": "# PostgreSQL MVCC 与 VACUUM 机制及表膨胀排查  ## 一、MVCC 核心机制  Postgre"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "prompt_tokens": 1770,
+          "completion_tokens": 256,
+          "ttft_s": 2.523,
+          "gen_s": 9.352,
+          "e2e_s": 11.875,
+          "req_dec_tps": 27.27,
+          "srv_dec_tps": 27.3,
+          "srv_pf_tps": 1774.3,
+          "preview": "## GPU Pipeline Parallelism Overlap on Heterogeneous Dual-GP"
+        }
+      ]
+    }
+  ]
+}

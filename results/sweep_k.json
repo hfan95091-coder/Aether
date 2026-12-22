@@ -1,0 +1,24 @@
+[
+  {
+    "k": 18,
+    "startup_s": 11.66,
+    "gpu0_used": 10.89,
+    "gpu0_total": 99.74,
+    "gpu0_free": 88.84,
+    "gpu1_used": 14.98,
+    "gpu1_total": 15.98,
+    "gpu1_free": 1.0,
+    "greedy_tps": 100.03,
+    "greedy_ttft": 0.138,
+    "sample_tps": 83.75,
+    "sample_ttft": 0.129,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=39.96ms | per-token us: s0sync=3898 s1launch=1289 s1sync=6959 mtp=358 sample=1 cb=0 book=3 speclaunch=811 | total=13319 us",
+      "[PROF zpo1-greedy] steps=7 sum=68.64ms | per-token us: s0sync=1779 s1launch=478 s1sync=6984 mtp=165 sample=0 cb=57 book=1 speclaunch=343 | total=9806 us",
+      "[PROF zpo1-greedy] steps=255 sum=2493.25ms | per-token us: s0sync=1941 s1launch=456 s1sync=6942 mtp=4 sample=0 cb=58 book=0 speclaunch=377 | total=9777 us",
+      "[PROF zpo1-sample] steps=255 sum=3013.12ms | per-token us: s0sync=2561 s1launch=354 s1sync=6560 mtp=1109 sample=846 cb=51 book=0 speclaunch=334 | total=11816 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.9
+  }
+]

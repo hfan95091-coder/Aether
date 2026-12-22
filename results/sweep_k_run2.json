@@ -1,0 +1,90 @@
+[
+  {
+    "k": 17,
+    "startup_s": 11.69,
+    "gpu0_used": 10.35,
+    "gpu0_total": 99.74,
+    "gpu0_free": 89.39,
+    "gpu1_used": 15.47,
+    "gpu1_total": 15.98,
+    "gpu1_free": 0.51,
+    "greedy_tps": 105.46,
+    "greedy_ttft": 0.132,
+    "sample_tps": 83.4,
+    "sample_ttft": 0.14,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=36.57ms | per-token us: s0sync=2895 s1launch=780 s1sync=7611 mtp=339 sample=0 cb=0 book=1 speclaunch=566 | total=12191 us",
+      "[PROF zpo1-greedy] steps=7 sum=66.80ms | per-token us: s0sync=1413 s1launch=400 s1sync=7211 mtp=146 sample=0 cb=44 book=1 speclaunch=326 | total=9543 us",
+      "[PROF zpo1-greedy] steps=255 sum=2382.28ms | per-token us: s0sync=1525 s1launch=411 s1sync=7039 mtp=4 sample=0 cb=46 book=0 speclaunch=317 | total=9342 us",
+      "[PROF zpo1-sample] steps=255 sum=3029.23ms | per-token us: s0sync=2432 s1launch=383 s1sync=6766 mtp=4 sample=1924 cb=51 book=0 speclaunch=320 | total=11879 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.8
+  },
+  {
+    "k": 18,
+    "startup_s": 11.15,
+    "gpu0_used": 10.89,
+    "gpu0_total": 99.74,
+    "gpu0_free": 88.84,
+    "gpu1_used": 14.98,
+    "gpu1_total": 15.98,
+    "gpu1_free": 1.0,
+    "greedy_tps": 100.5,
+    "greedy_ttft": 0.13,
+    "sample_tps": 83.24,
+    "sample_ttft": 0.124,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=38.05ms | per-token us: s0sync=3721 s1launch=797 s1sync=7214 mtp=334 sample=0 cb=0 book=2 speclaunch=616 | total=12684 us",
+      "[PROF zpo1-greedy] steps=7 sum=68.61ms | per-token us: s0sync=1779 s1launch=461 s1sync=6987 mtp=154 sample=0 cb=52 book=1 speclaunch=367 | total=9802 us",
+      "[PROF zpo1-greedy] steps=255 sum=2480.94ms | per-token us: s0sync=1956 s1launch=433 s1sync=6920 mtp=4 sample=0 cb=54 book=0 speclaunch=362 | total=9729 us",
+      "[PROF zpo1-sample] steps=255 sum=3029.16ms | per-token us: s0sync=2561 s1launch=375 s1sync=6557 mtp=4 sample=1977 cb=55 book=0 speclaunch=349 | total=11879 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.3
+  },
+  {
+    "k": 17,
+    "startup_s": 11.65,
+    "gpu0_used": 10.35,
+    "gpu0_total": 99.74,
+    "gpu0_free": 89.39,
+    "gpu1_used": 15.47,
+    "gpu1_total": 15.98,
+    "gpu1_free": 0.51,
+    "greedy_tps": 105.15,
+    "greedy_ttft": 0.109,
+    "sample_tps": 83.17,
+    "sample_ttft": 0.11,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=36.12ms | per-token us: s0sync=2865 s1launch=741 s1sync=7469 mtp=327 sample=0 cb=0 book=1 speclaunch=638 | total=12042 us",
+      "[PROF zpo1-greedy] steps=7 sum=66.14ms | per-token us: s0sync=1359 s1launch=400 s1sync=7139 mtp=162 sample=0 cb=51 book=1 speclaunch=337 | total=9449 us",
+      "[PROF zpo1-greedy] steps=255 sum=2390.70ms | per-token us: s0sync=1518 s1launch=414 s1sync=7065 mtp=4 sample=0 cb=51 book=0 speclaunch=323 | total=9375 us",
+      "[PROF zpo1-sample] steps=255 sum=3035.96ms | per-token us: s0sync=2423 s1launch=388 s1sync=6775 mtp=4 sample=1942 cb=53 book=0 speclaunch=321 | total=11906 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.6
+  },
+  {
+    "k": 18,
+    "startup_s": 11.63,
+    "gpu0_used": 10.89,
+    "gpu0_total": 99.74,
+    "gpu0_free": 88.84,
+    "gpu1_used": 14.98,
+    "gpu1_total": 15.98,
+    "gpu1_free": 1.0,
+    "greedy_tps": 100.5,
+    "greedy_ttft": 0.13,
+    "sample_tps": 83.48,
+    "sample_ttft": 0.126,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=36.99ms | per-token us: s0sync=3421 s1launch=729 s1sync=7225 mtp=336 sample=0 cb=0 book=2 speclaunch=616 | total=12330 us",
+      "[PROF zpo1-greedy] steps=7 sum=69.06ms | per-token us: s0sync=1838 s1launch=466 s1sync=6985 mtp=150 sample=0 cb=55 book=1 speclaunch=370 | total=9866 us",
+      "[PROF zpo1-greedy] steps=255 sum=2483.29ms | per-token us: s0sync=1919 s1launch=439 s1sync=6957 mtp=4 sample=0 cb=55 book=0 speclaunch=364 | total=9738 us",
+      "[PROF zpo1-sample] steps=255 sum=3022.48ms | per-token us: s0sync=2561 s1launch=375 s1sync=6572 mtp=4 sample=1957 cb=52 book=0 speclaunch=331 | total=11853 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.8
+  }
+]

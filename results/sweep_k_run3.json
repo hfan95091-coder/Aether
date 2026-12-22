@@ -1,0 +1,46 @@
+[
+  {
+    "k": 18,
+    "startup_s": 11.64,
+    "gpu0_used": 10.89,
+    "gpu0_total": 99.74,
+    "gpu0_free": 88.84,
+    "gpu1_used": 14.98,
+    "gpu1_total": 15.98,
+    "gpu1_free": 1.0,
+    "greedy_tps": 99.4,
+    "greedy_ttft": 0.132,
+    "sample_tps": 82.41,
+    "sample_ttft": 0.133,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=37.13ms | per-token us: s0sync=3441 s1launch=754 s1sync=7270 mtp=338 sample=0 cb=0 book=1 speclaunch=572 | total=12377 us",
+      "[PROF zpo1-greedy] steps=7 sum=68.66ms | per-token us: s0sync=1775 s1launch=460 s1sync=7015 mtp=158 sample=0 cb=52 book=1 speclaunch=348 | total=9809 us",
+      "[PROF zpo1-greedy] steps=255 sum=2507.67ms | per-token us: s0sync=1971 s1launch=476 s1sync=6916 mtp=4 sample=0 cb=65 book=0 speclaunch=401 | total=9834 us",
+      "[PROF zpo1-sample] steps=255 sum=3060.00ms | per-token us: s0sync=2575 s1launch=412 s1sync=6543 mtp=4 sample=2033 cb=61 book=0 speclaunch=372 | total=12000 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.9
+  },
+  {
+    "k": 17,
+    "startup_s": 11.17,
+    "gpu0_used": 10.35,
+    "gpu0_total": 99.74,
+    "gpu0_free": 89.39,
+    "gpu1_used": 15.47,
+    "gpu1_total": 15.98,
+    "gpu1_free": 0.51,
+    "greedy_tps": 105.25,
+    "greedy_ttft": 0.128,
+    "sample_tps": 83.26,
+    "sample_ttft": 0.135,
+    "prof": [
+      "[PROF zpo1-greedy] steps=3 sum=37.29ms | per-token us: s0sync=3095 s1launch=862 s1sync=7515 mtp=345 sample=1 cb=0 book=2 speclaunch=610 | total=12431 us",
+      "[PROF zpo1-greedy] steps=7 sum=66.85ms | per-token us: s0sync=1379 s1launch=406 s1sync=7265 mtp=149 sample=0 cb=46 book=1 speclaunch=304 | total=9551 us",
+      "[PROF zpo1-greedy] steps=255 sum=2385.00ms | per-token us: s0sync=1514 s1launch=422 s1sync=7030 mtp=4 sample=0 cb=48 book=0 speclaunch=336 | total=9353 us",
+      "[PROF zpo1-sample] steps=255 sum=3032.07ms | per-token us: s0sync=2427 s1launch=387 s1sync=6760 mtp=4 sample=1929 cb=52 book=0 speclaunch=332 | total=11890 us"
+    ],
+    "status": "OK",
+    "wall_s": 20.2
+  }
+]

@@ -1,0 +1,37 @@
+# ---- local machine configuration (created by setup.bat, never commit) ----
+config.json
+
+# ---- runtime-generated files ----
+runtime/
+logs/
+*.log
+
+# ---- local models / runtimes if placed inside the repo ----
+models/
+strata/
+
+# ---- python ----
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ---- build artifacts ----
+aether/build/
+engine_src/build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.dmp
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# ---- internal work logs ----
+.workbuddy-ai/
+!docs/*.log
