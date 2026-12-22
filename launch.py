@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable command-line launcher for HFengine-eGPU (no hardcoded drive letters).
+"""Portable command-line launcher for Aether (no hardcoded drive letters).
 
 Examples:
   python launch.py aether                              # Aether-Hetero, 128K, K=18, port 8080
@@ -21,7 +21,7 @@ import time
 import webbrowser
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 STRATA_PRESET_NAMES = [
     "128k", "256k", "512k", "1m",
@@ -155,7 +155,7 @@ def list_presets() -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="HFengine-eGPU portable launcher")
+    ap = argparse.ArgumentParser(description="Aether portable launcher")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     pa = sub.add_parser("aether", help="启动 Aether-Hetero 自研引擎")

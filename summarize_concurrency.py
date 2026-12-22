@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 WORK = hc.REPO_DIR
 RES = hc.RESULTS_DIR

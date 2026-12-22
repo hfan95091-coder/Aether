@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Central path configuration for HFengine-eGPU.
+"""Central path configuration for Aether.
 
 Every script in this repository (TUI, launchers, benchmark harnesses) resolves
 machine-specific locations (model GGUF shards, ROCm runtime, optional Strata
 bundle, Python interpreter) through this module.
 
 Precedence (highest first):
-  1. Environment variables  (HFENGINE_MODEL_DIR, HFENGINE_SHARD1, HFENGINE_ROCM_HOME, ...)
+  1. Environment variables  (AETHER_MODEL_DIR, AETHER_SHARD1, AETHER_ROCM_HOME, ...)
   2. config.json next to this file (created by setup_env.py, git-ignored)
   3. Auto-detection (repo-local ./models, ./runtime/rocm, ./strata + common paths)
+
+Legacy HFENGINE_* environment variables are still accepted as a fallback.
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ import sys
 from pathlib import Path
 
 REPO_DIR = Path(__file__).resolve().parent
-CONFIG_PATH = Path(os.environ.get("HFENGINE_CONFIG") or (REPO_DIR / "config.json"))
+CONFIG_PATH = Path(os.environ.get("AETHER_CONFIG") or os.environ.get("HFENGINE_CONFIG") or (REPO_DIR / "config.json"))
 RUNTIME_DIR = REPO_DIR / "runtime"
 LOG_DIR = REPO_DIR / "logs"
 RESULTS_DIR = REPO_DIR / "results"
@@ -149,7 +151,7 @@ def _rocm_ok(p: Path) -> bool:
 
 def detect_rocm_home() -> str:
     bases: list[Path] = [REPO_DIR / "runtime" / "rocm"]
-    for var in ("HFENGINE_ROCM_HOME", "ROCM_HOME", "ROCM_PATH", "HIP_PATH"):
+    for var in ("AETHER_ROCM_HOME", "HFENGINE_ROCM_HOME", "ROCM_HOME", "ROCM_PATH", "HIP_PATH"):
         if os.environ.get(var):
             bases.append(Path(os.environ[var]))
     for drive in ("C", "D", "E", "F"):
@@ -179,8 +181,9 @@ def _strata_ok(p: Path) -> bool:
 
 def detect_strata_home() -> str:
     bases: list[Path] = [REPO_DIR / "strata"]
-    if os.environ.get("HFENGINE_STRATA_HOME"):
-        bases.append(Path(os.environ["HFENGINE_STRATA_HOME"]))
+    for var in ("AETHER_STRATA_HOME", "HFENGINE_STRATA_HOME"):
+        if os.environ.get(var):
+            bases.append(Path(os.environ[var]))
     for drive in ("E", "D", "C", "F"):
         bases += [
             Path(f"{drive}:/gfx1151engine-v3-qwen4-35b"),
@@ -218,24 +221,33 @@ def _read_file_config() -> dict:
         return {}
 
 
+def _env_first(*names: str) -> str:
+    for name in names:
+        val = os.environ.get(name)
+        if val:
+            return val
+    return ""
+
+
 def _apply_env(cfg: dict) -> None:
-    env = os.environ
     mapping = {
-        "HFENGINE_MODEL_DIR": "model_dir",
-        "HFENGINE_SHARD1": "shard1",
-        "HFENGINE_SHARD2": "shard2",
-        "HFENGINE_MMPROJ": "mmproj",
-        "HFENGINE_ROCM_HOME": "rocm_home",
-        "HFENGINE_STRATA_HOME": "strata_home",
-        "HFENGINE_PYTHON": "python_exe",
-        "HFENGINE_AETHER_EXE": "aether_exe",
+        "model_dir": ("AETHER_MODEL_DIR", "HFENGINE_MODEL_DIR"),
+        "shard1": ("AETHER_SHARD1", "HFENGINE_SHARD1"),
+        "shard2": ("AETHER_SHARD2", "HFENGINE_SHARD2"),
+        "mmproj": ("AETHER_MMPROJ", "HFENGINE_MMPROJ"),
+        "rocm_home": ("AETHER_ROCM_HOME", "HFENGINE_ROCM_HOME"),
+        "strata_home": ("AETHER_STRATA_HOME", "HFENGINE_STRATA_HOME"),
+        "python_exe": ("AETHER_PYTHON", "HFENGINE_PYTHON"),
+        "aether_exe": ("AETHER_EXE", "AETHER_AETHER_EXE", "HFENGINE_AETHER_EXE"),
     }
-    for var, key in mapping.items():
-        if env.get(var):
-            cfg[key] = env[var]
-    if env.get("HFENGINE_PORT"):
+    for key, names in mapping.items():
+        val = _env_first(*names)
+        if val:
+            cfg[key] = val
+    port = _env_first("AETHER_PORT", "HFENGINE_PORT")
+    if port:
         try:
-            cfg["port"] = int(env["HFENGINE_PORT"])
+            cfg["port"] = int(port)
         except ValueError:
             pass
 
@@ -299,7 +311,7 @@ def aether_exe(cfg: dict | None = None) -> Path:
     cfg = cfg or load_config()
     if cfg.get("aether_exe"):
         return Path(cfg["aether_exe"])
-    env_exe = os.environ.get("AETHER_EXE")
+    env_exe = _env_first("AETHER_EXE", "AETHER_AETHER_EXE", "HFENGINE_AETHER_EXE")
     if env_exe:
         return Path(env_exe)
     return REPO_DIR / "aether" / "build" / "aether.exe"

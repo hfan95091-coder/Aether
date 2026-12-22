@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_exp  # noqa: E402
-import hfengine_config as hc  # noqa: E402
+import aether_config as hc  # noqa: E402
 
 CFG = hc.load_config()
 WORK_DIR = hc.REPO_DIR

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive setup wizard / environment checker for HFengine-eGPU.
+"""Interactive setup wizard / environment checker for Aether.
 
 Usage:
   setup.bat                 # interactive wizard (auto-detects paths, asks to confirm)
@@ -18,9 +18,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
-RELEASE_URL = "https://github.com/hfan95091-coder/HFengine-eGPU/releases/latest/download/aether.exe"
+RELEASE_URL = "https://github.com/hfan95091-coder/Aether/releases/latest/download/aether.exe"
 BAR = "=" * 78
 
 
@@ -43,7 +43,7 @@ def _download_aether(cfg: dict) -> bool:
     tmp = dest.with_suffix(".download")
     print(f"  正在下载预编译引擎: {RELEASE_URL}")
     try:
-        req = urllib.request.Request(RELEASE_URL, headers={"User-Agent": "hfengine-setup"})
+        req = urllib.request.Request(RELEASE_URL, headers={"User-Agent": "aether-setup"})
         with urllib.request.urlopen(req, timeout=60) as resp, open(tmp, "wb") as f:
             shutil.copyfileobj(resp, f)
         if tmp.stat().st_size < 500_000:
@@ -64,7 +64,7 @@ def _download_aether(cfg: dict) -> bool:
 
 def wizard(auto: bool, download: bool) -> int:
     print(BAR)
-    print("  HFengine-eGPU 环境初始化（Qwen4-35B-A3B / Radeon 8060S + RX 7800 XT）")
+    print("  Aether 环境初始化（Qwen4-35B-A3B / Radeon 8060S + RX 7800 XT）")
     print(BAR)
     cfg = hc.detect_config()
     print("已自动探测到以下路径（可直接回车接受，或输入新路径）：\n")
@@ -130,7 +130,7 @@ def check() -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="HFengine-eGPU setup / check")
+    ap = argparse.ArgumentParser(description="Aether setup / check")
     ap.add_argument("--auto", action="store_true", help="非交互，直接采用自动探测结果")
     ap.add_argument("--check", action="store_true", help="校验当前环境")
     ap.add_argument("--show", action="store_true", help="打印生效配置")

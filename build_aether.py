@@ -18,13 +18,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 ARCHS = ["gfx1151", "gfx1101"]
 
 
 def find_vcvars() -> Path | None:
-    env = os.environ.get("HFENGINE_VCVARS64")
+    env = os.environ.get("AETHER_VCVARS64") or os.environ.get("HFENGINE_VCVARS64")
     if env and Path(env).is_file():
         return Path(env)
     pf86 = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
@@ -131,7 +131,7 @@ def main() -> int:
     vcvars = find_vcvars()
     if vcvars is None:
         print("[ERROR] 未找到 MSVC vcvars64.bat。请安装 Visual Studio 2022 Build Tools（含 C++ 生成工具），")
-        print("        或设置环境变量 HFENGINE_VCVARS64 指向 vcvars64.bat。")
+        print("        或设置环境变量 AETHER_VCVARS64 指向 vcvars64.bat。")
         return 1
 
     src = hc.REPO_DIR / "aether" / "src"

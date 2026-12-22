@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 CFG = hc.load_config()
 WORK_DIR = hc.REPO_DIR

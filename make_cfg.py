@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 CFG = hc.load_config()
 BASE_DIR = Path(CFG["strata_home"]) if CFG.get("strata_home") else None

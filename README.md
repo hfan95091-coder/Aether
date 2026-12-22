@@ -1,4 +1,4 @@
-# HFengine-eGPU — Qwen4-35B-A3B 双卡异构推理（Radeon 8060S + RX 7800 XT）
+# Aether — Qwen4-35B-A3B 双卡异构推理（Radeon 8060S + RX 7800 XT）
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2011%20x64-blue.svg)](#)
 [![GPU](https://img.shields.io/badge/GPU-Radeon%208060S%20(gfx1151)%20%2B%20RX%207800%20XT%20(gfx1101)-red.svg)](#)
@@ -74,8 +74,8 @@ Strata 模式的多路并发实测（详见 `docs/TEST_REPORT.md` 与 `results/c
 ## 三、快速开始
 
 ```bat
-git clone https://github.com/hfan95091-coder/HFengine-eGPU.git
-cd HFengine-eGPU
+git clone https://github.com/hfan95091-coder/Aether.git
+cd Aether
 
 :: 1) 初始化：自动探测模型 / ROCm / Strata / Python，确认后写入 config.json
 setup.bat
@@ -124,7 +124,7 @@ curl http://127.0.0.1:8080/v1/chat/completions \
 
 ### 环境变量（优先级高于 `config.json`）
 
-`HFENGINE_MODEL_DIR`、`HFENGINE_SHARD1`、`HFENGINE_SHARD2`、`HFENGINE_MMPROJ`、`HFENGINE_ROCM_HOME`、`HFENGINE_STRATA_HOME`、`HFENGINE_PYTHON`、`HFENGINE_AETHER_EXE`、`HFENGINE_PORT`、`HFENGINE_CONFIG`（指定另一份 config.json）。
+`AETHER_MODEL_DIR`、`AETHER_SHARD1`、`AETHER_SHARD2`、`AETHER_MMPROJ`、`AETHER_ROCM_HOME`、`AETHER_STRATA_HOME`、`AETHER_PYTHON`、`AETHER_EXE`、`AETHER_PORT`、`AETHER_CONFIG`（指定另一份 config.json）；旧版 `HFENGINE_*` 变量仍作为回退兼容读取。
 
 `aether.exe` 自身也支持 `--shard1` / `--shard2` 以及环境变量 `AETHER_SHARD1` / `AETHER_SHARD2` / `AETHER_MODEL_DIR`，直接命令行运行同样不需要改盘符。
 
@@ -213,7 +213,7 @@ python sweep_k.py 17 18 19 20
 
 ```
 ├── setup.bat / setup_env.py        环境初始化向导与校验
-├── hfengine_config.py              统一路径解析（env > config.json > 自动探测）+ 模板渲染
+├── aether_config.py                统一路径解析（env > config.json > 自动探测）+ 模板渲染
 ├── launch.py                       命令行启动器（aether / strata / list / check）
 ├── egpu_tui.py                     交互式 TUI 控制台
 ├── build_aether.py                 可移植引擎编译脚本

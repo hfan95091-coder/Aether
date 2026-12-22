@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive CMD TUI launcher for Qwen4-35B-A3B eGPU (Radeon 8060S + RX 7800 XT)."""
+"""Interactive CMD TUI launcher for Aether (Qwen4-35B-A3B eGPU, Radeon 8060S + RX 7800 XT)."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ import unicodedata
 import webbrowser
 from pathlib import Path
 
-import hfengine_config as hc
+import aether_config as hc
 
 CFG = hc.load_config()
 WORK_DIR = hc.REPO_DIR
@@ -50,15 +50,13 @@ BORDER = "\x1b[38;2;75;95;120m"
 BG_SEL = "\x1b[48;2;28;48;78m\x1b[38;2;245;250;255m"
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
-LOGO_WORD = "Fengine-Q"
+LOGO_WORD = "Aether"
 LOGO_GLYPHS = {
-    "F": ("██████", "██    ", "█████ ", "██    ", "██    ", "      "),
+    "A": (" ▄██▄ ", "██  ██", "██████", "██  ██", "██  ██", "      "),
     "e": ("      ", "▄████▄", "██▄▄██", "██    ", "▀████▀", "      "),
-    "n": ("      ", "██▄██▄", "██▀ ██", "██  ██", "██  ██", "      "),
-    "g": ("      ", "▄█████", "██  ██", "██  ██", "▀█████", "▄▄▄▄█▀"),
-    "i": ("██", "  ", "██", "██", "██", "  "),
-    "-": ("    ", "    ", "▄▄▄▄", "    ", "    ", "    "),
-    "Q": ("▄█████▄", "██   ██", "██   ██", "██ ▀▄██", "▀█████▀", "     ▀█"),
+    "t": ("  ██  ", "▄████▄", "  ██  ", "  ██  ", "  ▀██▄", "      "),
+    "h": ("██    ", "██    ", "██▄██▄", "██▀ ██", "██  ██", "      "),
+    "r": ("      ", "██▄██▄", "██▀ ▀▀", "██    ", "██    ", "      "),
 }
 LOGO_COLORS = (
     (56, 189, 248),
@@ -194,7 +192,7 @@ def set_console_title(title: str) -> None:
 
 
 def draw_brand_line(note: str) -> None:
-    print(f"  {gradient_text('Fengine-Q')}  {CYAN}·{RST}  {WHITE}{note}{RST}")
+    print(f"  {gradient_text(LOGO_WORD)}  {CYAN}·{RST}  {WHITE}{note}{RST}")
 
 def _hip_dll() -> Path | None:
     cands: list[Path] = []
@@ -788,12 +786,12 @@ def custom_wizard(port: int) -> dict | None:
             else: ki = (ki + 1) % len(KV_CHOICES)
         elif key == "ENTER":
             if engine_id == "aether":
-                label = (f"Fengine-Q | Qwen4-35B-A3B Aether 自定义 {slots}路 x {ctx_k}K "
+                label = (f"Aether | Qwen4-35B-A3B 自定义 {slots}路 x {ctx_k}K "
                          f"({placement_label}, K={k})")
                 return {"engine": "aether", "slots": slots, "ctx": ctx_k * 1024,
                         "split": str(k), "kv_placement": placement, "label": label}
             cfg_path, k_final, _ = build_custom_config(slots, ctx_k, kv_mode, kv_res, port)
-            label = (f"Fengine-Q | Qwen4-35B-A3B eGPU 自定义 "
+            label = (f"Aether | Qwen4-35B-A3B eGPU 自定义 "
                      f"{slots}路 x {ctx_k}K ({kv_label}, K={k_final})")
             return {"engine": "strata", "cfg": cfg_path, "label": label}
 
@@ -877,7 +875,7 @@ def aether_menu(port: int) -> dict | None:
             split_arg = "auto" if preset["placement"] != "uma" else str(k)
             return {"engine": "aether", "slots": preset["slots"], "ctx": preset["ctx"],
                     "split": split_arg, "kv_placement": preset["placement"],
-                    "label": f"Fengine-Q | Aether {preset['tag']}"}
+                    "label": f"Aether | {preset['tag']}"}
 
 def launch_server(cfg_path: Path, label: str, port: int, open_web: bool) -> int:
     clear_screen()
@@ -887,7 +885,7 @@ def launch_server(cfg_path: Path, label: str, port: int, open_web: bool) -> int:
         return 1
     materialized = hc.materialize_strata_config(cfg_path, CFG, overrides={"port": port})
     hc.LOG_DIR.mkdir(parents=True, exist_ok=True)
-    set_console_title(f"Fengine-Q | {label} | :{port}")
+    set_console_title(f"Aether | {label} | :{port}")
     draw_brand_line("推理服务启动")
     print(box_top())
     print(box_line(f"启动模式: {label}", style=GREEN))
@@ -921,7 +919,7 @@ def launch_server(cfg_path: Path, label: str, port: int, open_web: bool) -> int:
 def launch_aether(port: int, slots: int = 1, ctx: int = 131072,
                   split: str = "18", kv_placement: str = "auto") -> int:
     clear_screen()
-    set_console_title(f"Fengine-Q | Aether-Hetero | :{port}")
+    set_console_title(f"Aether | Aether-Hetero | :{port}")
     draw_brand_line("Aether-Hetero 引擎启动")
     ctx_label = "1M" if ctx >= 1048576 else f"{ctx // 1024}K"
     placement_label = {
@@ -969,7 +967,7 @@ def launch_aether(port: int, slots: int = 1, ctx: int = 131072,
         return 0
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Fengine-Q Qwen4-35B-A3B eGPU launcher")
+    parser = argparse.ArgumentParser(description="Aether Qwen4-35B-A3B eGPU launcher")
     parser.add_argument("--preview", action="store_true", help="render the menu without entering the interactive loop")
     parser.add_argument("--sel", type=int, default=0, help=f"selected preset index (0-{len(PRESETS) - 1}) for preview")
     args = parser.parse_args(argv)
@@ -986,7 +984,7 @@ def main(argv: list[str] | None = None) -> None:
         draw_main(args.sel, preview_gpus, 8080, False, False, "", clear=False)
         return
 
-    set_console_title("Fengine-Q | Qwen4-35B-A3B eGPU Launcher")
+    set_console_title("Aether | Qwen4-35B-A3B eGPU Launcher")
     gpus = detect_gpus()
     sel = 0
     port = 8080
