@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hfengine-feq.png" alt="Fengine-Q icon" width="120">
+</p>
+
 # Aether — Qwen4-35B-A3B 双卡异构推理（Radeon 8060S + RX 7800 XT）
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2011%20x64-blue.svg)](#)
@@ -161,6 +165,8 @@ python launch.py strata batch8-32k --port 8090
 
 Aether-Hetero 主要参数：`--slots 1..8`、`--ctx 4096..1048576`、`--split auto|18..36`（切给 GPU0 的层数，K 越小 GPU1 分到越多层越快、但显存余量越小）、`--kv-placement auto|gpu|uma`。
 
+> 图标：项目图标为 `assets/hfengine-feq.ico`（Fengine-Q）。给 `START-EGPU-TUI.bat` 建桌面快捷方式后，可在「属性 → 更改图标」中选用它。
+
 ---
 
 ## 六、可选：Strata 预设
@@ -222,6 +228,7 @@ python sweep_k.py 17 18 19 20
 │   ├── src/                        Aether-Hetero 引擎源码（main / engine / server / kernels / quants / tokenizer / gguf / chat_tools）
 │   └── build.bat, build_prof.bat   编译入口
 ├── configs/strata/                 Strata 配置模板（占位符，启动时渲染）
+├── assets/                         项目图标（hfengine-feq.ico / hfengine-feq.png）
 ├── engine_src/                     微基准与正确性单测源码
 ├── bench_aether.py, run_exp.py, bench_concurrency.py, sweep_k.py, summarize_concurrency.py, make_cfg.py
 ├── results/                        历史实测原始 JSON（本机数据，仅作参考）
