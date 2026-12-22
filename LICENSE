@@ -1,4 +1,4 @@
-MIT License
+MIT Non-Commercial License (MIT-NC)
 
 Copyright (c) 2026 hfan95091-coder
 
@@ -9,8 +9,26 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. NON-COMMERCIAL USE ONLY. The Software may be used, in whole or in part,
+   only for non-commercial purposes. "Non-commercial" means personal use,
+   academic or educational use, research, evaluation, or other use that is
+   not primarily intended for or directed toward commercial advantage or
+   monetary compensation.
+
+   Without the prior written permission of the copyright holder, you may NOT:
+   - use the Software in a commercial product, service, or SaaS offering;
+   - use the Software for internal business operations of a for-profit entity;
+   - sell, resell, rent, lease, license, or otherwise commercially exploit
+     the Software or any derivative work based on it;
+   - distribute the Software or a derivative work as part of a commercial
+     product or paid service.
+
+3. Any permitted redistribution of the Software or derivative works must
+   retain this license text in full and must not impose additional
+   restrictions on the non-commercial rights granted here.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

@@ -4,7 +4,7 @@
 [![GPU](https://img.shields.io/badge/GPU-Radeon%208060S%20(gfx1151)%20%2B%20RX%207800%20XT%20(gfx1101)-red.svg)](#)
 [![Backend](https://img.shields.io/badge/Backend-ROCm%20HIP%20%2B%20WMMA%20%2B%20hipBLASLt-purple.svg)](#)
 [![Engine](https://img.shields.io/badge/Engine-Aether--Hetero%20(clean--room%20C%2B%2B%2FHIP)-brightgreen.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT--NC%20Non--Commercial-orange.svg)](LICENSE)
 
 把一块 **Ryzen AI Max+ 395 核显（Radeon 8060S，`gfx1151`，107.65 GiB UMA）** 和一块 **外接 RX 7800 XT（`gfx1101`，16 GiB GDDR6，USB4）** 拼成一台能跑 **Qwen4-35B-A3B（UD-Q4_K_M）** 的双卡推理机：按层切分（layer split）流水线并行，全部 10,240 个 MoE 专家常驻显存，对外提供 OpenAI 兼容 HTTP API（`/v1/chat/completions`）。
 
@@ -254,4 +254,8 @@ python sweep_k.py 17 18 19 20
 
 ## License
 
-[MIT](LICENSE)
+[MIT-NC（MIT Non-Commercial，非商业许可）](LICENSE)
+
+- 允许个人使用、学习、学术/教育、研究、评测等**非商业用途**，可修改与再分发（需保留完整许可文本）。
+- **禁止商业用途**：未经版权人事先书面许可，不得用于商业产品/服务/SaaS、企业内部经营、转售或任何以营利为目的的场景。
+- 本许可基于 MIT 并附加非商业限制，不属于 OSI 认可的开源许可；商业授权请联系仓库作者。
