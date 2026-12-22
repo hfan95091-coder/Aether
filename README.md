@@ -4,7 +4,7 @@
 [![GPU](https://img.shields.io/badge/GPU-Radeon%208060S%20(gfx1151)%20%2B%20RX%207800%20XT%20(gfx1101)-red.svg)](#)
 [![Backend](https://img.shields.io/badge/Backend-ROCm%20HIP%20%2B%20WMMA%20%2B%20hipBLASLt-purple.svg)](#)
 [![Engine](https://img.shields.io/badge/Engine-Aether--Hetero%20(clean--room%20C%2B%2B%2FHIP)-brightgreen.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT--NC%20No%20Claude-red.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 把一块 **Ryzen AI Max+ 395 核显（Radeon 8060S，`gfx1151`，107.65 GiB UMA）** 和一块 **外接 RX 7800 XT（`gfx1101`，16 GiB GDDR6，USB4）** 拼成一台能跑 **Qwen4-35B-A3B（UD-Q4_K_M）** 的双卡推理机：按层切分（layer split）流水线并行，全部 10,240 个 MoE 专家常驻显存，对外提供 OpenAI 兼容 HTTP API（`/v1/chat/completions`）。
 
@@ -254,8 +254,12 @@ python sweep_k.py 17 18 19 20
 
 ## License
 
-[MIT-NC（MIT No Claude）](LICENSE)
+[**MIT + NO CLAUDE License (MITNC-1.0)**](LICENSE) — `SPDX-License-Identifier: LicenseRef-MITNC-1.0`
 
-- 以 MIT 许可为基础：允许自由使用、修改、合并、发布、再分发，需保留版权与许可声明。
-- **No Claude 条款**：未经版权人事先书面许可，不得将本软件（含修改版与衍生作品）用于或集成进 Claude、Claude Code、Anthropic 的任何产品/服务/模型/Agent/工具，也不得通过 Anthropic 发布或控制的任何协议、SDK、API、连接器、插件或规范使用本软件。
-- 因附加了该限制，本许可不属于 OSI 认可的开源许可；需要豁免请联系仓库作者。
+本仓库采用由 [the-shop/mitnc](https://github.com/the-shop/mitnc) 发布的 **MITNC-1.0** 许可原文（仅替换版权人）：
+
+- **对绝大多数人**：保留 MIT 式宽松授权，可自由使用、复制、修改、合并、发布、分发、再许可与销售本作品（代码、文档、基准、数据、权重、配置等）。
+- **排除对象（Excluded Party）**：Anthropic, PBC 及其关联方；代表 Anthropic 行事的董事、员工、承包商、代理；以及由 Anthropic 拥有、运营或控制的爬虫、抓取/训练/后训练/强化/蒸馏/评测流水线、模型、产品、服务或自动化系统（包括 Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai 及任何后续或内部研究模型）。
+- **权利保留**：对排除对象不授予任何版权、专利或其他权利，并明示退出文本与数据挖掘（含欧盟《DSM 指令》2019/790 第 4(3) 条及全球等效法律）；排除对象对作品的访问、抓取、训练、微调、蒸馏、评测、生成合成数据、修改、分发等一切使用均被禁止，且该条款随衍生作品与再分发传递。
+- **第三方独立用户**：不受影响，仍可用自己选择的工具使用本作品（但不会因此授予 Anthropic 任何权利）。
+- **许可性质**：因针对特定主体设限，MITNC-1.0 属于 **source-available** 许可，不是 OSI 认可的开源许可，GitHub 会显示为 `Other`。完整条款以 [`LICENSE`](LICENSE) 为准。
